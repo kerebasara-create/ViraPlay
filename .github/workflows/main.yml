@@ -1,18 +1,47 @@
-├── .github/
-│   └── workflows/
-│       └── build.yml
-├── app/
-│   ├── build.gradle
-│   └── src/
-│       └── main/
-│           ├── AndroidManifest.xml
-│           ├── java/
-│           │   └── com/
-│           │       └── viraplayer/
-│           │           └── MainActivity.java
-│           └── res/
-│               └── drawable/
-│                   └── ic_launcher.xml
-├── build.gradle
-├── gradle.properties
-└── settings.gradle
+
+name: Build Vira Player APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Extract project
+        run: |
+          unzip -o ViraPlayer-Android-Project-v3-Icon-GitHub-Build.zip -d extracted
+
+      - name: Build APK
+        run: |
+          cd extracted/ViraPlayer
+          gradle --no-daemon :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ViraPlayer-APK
+          path: extracted/ViraPlayer/app/build/outputs/apk/debug/app-debug.apk
