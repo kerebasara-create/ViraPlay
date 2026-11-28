@@ -1,0 +1,18 @@
+├── .github/
+│   └── workflows/
+│       └── build.yml
+├── app/
+│   ├── build.gradle
+│   └── src/
+│       └── main/
+│           ├── AndroidManifest.xml
+│           ├── java/
+│           │   └── com/
+│           │       └── viraplayer/
+│           │           └── MainActivity.java
+│           └── res/
+│               └── drawable/
+│                   └── ic_launcher.xml
+├── build.gradle
+├── gradle.properties
+└── settings.gradle
